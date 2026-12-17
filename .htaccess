@@ -1,0 +1,20 @@
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:app|database|tools|docs)(?:/|$) - [F,END,NC]
+RewriteRule ^config\.(?:local|pro)\.php$ - [F,END,NC]
+RewriteRule ^assets/uploads/.*\.php - [F,END,NC]
+RewriteRule ^storage/videos(?:/|$) - [F,END,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php?page=not_found [END]
+</IfModule>
+
+# Chỉ ứng dụng Mạch Tin nhận video lớn hơn giới hạn PHP mặc định.
+<IfModule php_module>
+    <Files "index.php">
+        php_value upload_max_filesize 48M
+        php_value post_max_size 56M
+        php_value max_input_time 120
+    </Files>
+</IfModule>

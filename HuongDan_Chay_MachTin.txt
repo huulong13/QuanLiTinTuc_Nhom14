@@ -1,0 +1,69 @@
+﻿MẠCH TIN – ĐỒ ÁN 4 – NHÓM 14
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY WEBSITE BẰNG WAMPSERVER
+==================================================
+
+1. CHUẨN BỊ
+- WampServer (64-bit), Apache, PHP 8.1 trở lên và MySQL 8.
+- File Quan ly tin tuc_nhom14.zip.
+- Trình duyệt Chrome hoặc Edge.
+
+2. GIẢI NÉN MÃ NGUỒN
+- Giải nén file ZIP.
+- Sao chép thư mục Do-an-4-New vào thư mục www của WampServer.
+  Ví dụ: C:\wamp64\www\Do-an-4-New
+- Kiểm tra file index.php nằm ngay trong thư mục Do-an-4-New.
+
+3. KHỞI ĐỘNG WAMP
+- Mở WampServer và đợi biểu tượng WAMP ở thanh tác vụ chuyển xanh.
+- Kiểm tra Apache đang chạy và MySQL 8 đã được bật.
+- Nếu WAMP có cả MySQL và MariaDB, sử dụng MySQL 8 cho đồ án này.
+
+4. CÀI ĐẶT CƠ SỞ DỮ LIỆU
+- Mở trình duyệt, truy cập: http://localhost/phpmyadmin/
+- Đăng nhập bằng tài khoản MySQL trên máy của bạn.
+- Chọn New (Mới), tạo database rỗng tên: do_an_4_new
+- Chọn bộ mã utf8mb4 (collation tương ứng, ví dụ utf8mb4_unicode_ci).
+- Chọn database do_an_4_new, mở tab Import (Nhập).
+- Chọn file: Do-an-4-New\database\machtin-demo.sql
+- Nhấn Import và đợi thông báo nhập thành công.
+- Chỉ nhập file này một lần vào database mới. File đã chứa cấu trúc,
+  các nâng cấp và dữ liệu mẫu; không chạy lại seed hoặc SQL nâng cấp.
+
+5. CẤU HÌNH KẾT NỐI
+- Trong thư mục Do-an-4-New, sao chép file config.example.php
+  và đổi tên bản sao thành config.local.php (nếu chưa có).
+- Mở config.local.php bằng Notepad hoặc VS Code.
+- Điền đúng tên database do_an_4_new, tài khoản và mật khẩu MySQL
+  của máy đang cài đặt. Kiểm tra host và cổng trong DSN.
+- MySQL thường dùng cổng 3306; nếu máy dùng cổng khác, sửa cho đúng.
+- Giữ nguyên cấu trúc PHP của file cấu hình mẫu. Lưu file lại.
+
+6. MỞ WEBSITE
+- Trang chủ: http://localhost/Do-an-4-New/
+- Trang quản trị: http://localhost/Do-an-4-New/index.php?page=admin
+- Mở file TaiKhoan_Test.txt để lấy tài khoản Admin, Tác giả và Độc giả.
+- Đăng nhập bằng tài khoản phù hợp để kiểm thử chức năng.
+
+7. NẾU WEBSITE KHÔNG CHẠY
+- Kiểm tra lại đường dẫn thư mục www và trạng thái Apache/MySQL.
+- Kiểm tra database đã import, thông tin kết nối và cổng MySQL.
+- Bật các PHP extension: PDO MySQL (pdo_mysql), mbstring, GD, DOM,
+  fileinfo và iconv nếu chưa bật.
+- Bật Apache mod_rewrite và cho phép .htaccess (AllowOverride phù hợp).
+- Đảm bảo PHP/Apache có quyền ghi vào assets/uploads và storage/videos.
+- Khởi động lại dịch vụ WAMP sau khi thay đổi cấu hình.
+- Nếu vẫn lỗi, chụp ảnh thông báo và liên hệ nhóm 14.
+
+8. LƯU Ý KHI KIỂM THỬ
+- Gói bàn giao dùng dữ liệu và tài khoản mẫu; không dùng mật khẩu
+  hoặc thông tin cá nhân thật.
+- Tính năng giọng đọc dự phòng cần Windows 64-bit, PHP cho phép proc_open
+  và tài nguyên Piper trong tools/speech-engine.
+- Hẹn đăng cần cấu hình lịch chạy tools/publish-due.php bằng PHP CLI
+  hoặc kích hoạt lịch MySQL theo hướng dẫn README.md.
+- Nếu kiểm thử sao lưu, dùng thư mục ngoài vùng web công khai (ngoài www)
+  và cơ sở dữ liệu thử nghiệm riêng.
+
+Lưu ý: Bản bàn giao đã được báo cáo kiểm thử trên Apache/PHP và MySQL 8.
+Hướng dẫn này chuyển sang cách cài WampServer; cần đối chiếu phiên bản,
+cổng và cấu hình thực tế trên máy nhận.

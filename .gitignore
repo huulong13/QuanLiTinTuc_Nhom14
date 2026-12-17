@@ -1,0 +1,30 @@
+# Cấu hình riêng của từng máy (chứa tài khoản/mật khẩu MySQL)
+config.local.php
+
+# Bộ chạy giọng đọc dự phòng (Python nhúng, thư viện, mô hình ~250 MB) — xem README
+tools/speech-engine/python/
+tools/speech-engine/packages/
+tools/speech-engine/*.onnx
+tools/speech-cache/
+
+# File nén, bản sao lưu, log, cache
+*.rar
+*.zip
+*.7z
+*.bak
+*.old
+*.orig
+*.tmp
+*.log
+*.sql.partial
+*.sql.sha256
+Machtin-backups/
+cache/
+
+# Rác hệ điều hành / trình soạn thảo
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp

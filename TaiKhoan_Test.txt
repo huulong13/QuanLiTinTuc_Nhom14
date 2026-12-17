@@ -1,0 +1,9 @@
+Tài khoản trình diễn Mạch Tin, Nhóm 14
+Quản trị viên    admin@machtin.test
+Tác giả           author@machtin.test
+Độc giả           reader@machtin.test
+Mật khẩu mặc định cho cả ba tài khoản mẫu là MachTin!2026
+Trang nhất http://localhost/Do-an-4-New/
+Trang quản trị http://localhost/Do-an-4-New/index.php?page=admin
+
+
