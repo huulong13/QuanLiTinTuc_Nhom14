@@ -130,7 +130,11 @@ Dữ liệu mẫu có sẵn các tài khoản sau (xem thêm `TaiKhoan_Test.txt`
 | Tác giả | author@machtin.test | MachTin!2026 |
 | Độc giả | reader@machtin.test | MachTin!2026 |
 
+Ngoài ra còn các tài khoản mẫu `editor@machtin.test` (Biên tập viên), `author2@`, `author3@`, `reader2@`, `reader3@`, `reader4@machtin.test`, dùng chung mật khẩu trên.
+
 Đăng nhập bằng tài khoản Quản trị viên hoặc Tác giả để vào trang quản trị. Đây là tài khoản demo, chỉ dùng trên localhost.
+
+**Dữ liệu mẫu** trong `machtin-demo.sql`: 42 bài viết đã xuất bản thuộc 6 chuyên mục (Công nghệ, Đời sống, Học tập và các chuyên mục con), 13 video, 102 ảnh, bình luận và thống kê lượt đọc. Ảnh nằm trong `assets/photos` và `assets/uploads`, video trong `storage/videos`.
 
 ## Tính năng tùy chọn
 
