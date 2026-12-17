@@ -11,7 +11,7 @@
         echo quick('video_react',['id'=>$item['id'],'kind'=>$kind,'enabled'=>$enabled?0:1],$labels[$enabled?1:0]);
     }
 else: ?><a href="<?= e(url('login')) ?>">Đăng nhập để yêu thích hoặc lưu video</a><?php endif; ?>
-<?php $publicUrl=rtrim($config['base_url'],'/').'/'.url('watch',['id'=>$item['id']]); ?>
+<?php $publicUrl=rtrim($config['base_url'],'/').'/'.ltrim(url('watch',['id'=>$item['id']]),'/'); ?>
 <a class="button secondary" href="<?= e('https://www.facebook.com/sharer/sharer.php?'.http_build_query(['u'=>$publicUrl])) ?>" rel="noopener noreferrer" target="_blank">Chia sẻ Facebook</a>
 <a class="button secondary" href="https://chat.zalo.me/" target="_blank" rel="noopener noreferrer" data-zalo-share>Chia sẻ Zalo</a>
 <button type="button" class="secondary" data-copy-article>Sao chép liên kết</button><span role="status" data-share-status></span></div>

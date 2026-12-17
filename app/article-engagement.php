@@ -1,6 +1,6 @@
 <?php
 $articleId=(int)$item['id'];
-$articleUrl=rtrim($config['base_url'],'/').'/'.url('article',['id'=>$articleId]);
+$articleUrl=rtrim($config['base_url'],'/').'/'.ltrim(url('article',['id'=>$articleId]),'/');
 $likes=count_of("SELECT COUNT(*) FROM reactions WHERE post_id=? AND kind='like'",[$articleId]);
 $comments=count_of("SELECT COUNT(*) FROM comments WHERE post_id=? AND status='visible'",[$articleId]);
 $kinds=$user?array_column(all('SELECT kind FROM reactions WHERE user_id=? AND post_id=?',[$user['id'],$articleId]),'kind'):[];

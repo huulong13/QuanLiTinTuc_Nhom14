@@ -95,14 +95,24 @@ if (categoryNav) {
     group.open=false;
     group.querySelectorAll('details[open]').forEach(child=>{child.open=false;});
   }
+  const closeTimers=new Map();
+  const cancelClose=group=>{clearTimeout(closeTimers.get(group));closeTimers.delete(group);};
   for (const group of groups) {
     group.addEventListener('pointerenter',event=>{
       if (!desktop.matches || event.pointerType==='touch') return;
-      groups.filter(other=>other!==group&&!other.contains(document.activeElement)).forEach(closeGroup);
+      cancelClose(group);
+      groups.filter(other=>other!==group&&!other.contains(document.activeElement)).forEach(other=>{cancelClose(other);closeGroup(other);});
       group.open=true;
     });
     group.addEventListener('pointerleave',event=>{
-      if (desktop.matches && event.pointerType!=='touch') closeGroup(group);
+      if (!desktop.matches || event.pointerType==='touch') return;
+      cancelClose(group);
+      closeTimers.set(group,setTimeout(()=>{closeTimers.delete(group);if(!group.matches(':hover'))closeGroup(group);},280));
+    });
+    group.querySelector(':scope > summary')?.addEventListener('click',event=>{
+      if (!desktop.matches || event.detail===0) return;
+      const target=group.querySelector('.mega-all, :scope > ul > li > a');
+      if (target) { event.preventDefault(); location.href=target.href; }
     });
     group.addEventListener('focusout',event=>{
       if (desktop.matches && !group.contains(event.relatedTarget) && !group.matches(':hover')) closeGroup(group);

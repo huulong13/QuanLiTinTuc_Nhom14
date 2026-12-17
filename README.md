@@ -6,6 +6,8 @@ Mạch Tin là website báo điện tử viết bằng PHP thuần và MySQL, ch
 
 ![Trang nhất Mạch Tin](docs/screenshots/home.png)
 
+**Bản chạy online (V3 Final):** https://machtin.tail4eac10.ts.net — HTTPS, đường dẫn rút gọn như `/id-4`, `/chuyen-muc/id-3`, `/video/id-8`. Tài khoản trên bản online dùng mật khẩu riêng do nhóm quản lý (khác mật khẩu demo bên dưới).
+
 ## Thành viên nhóm
 
 | Họ và tên |
@@ -143,6 +145,8 @@ Ngoài ra còn các tài khoản mẫu `editor@machtin.test` (Biên tập viên)
 - Bật lịch MySQL: chạy `database/activate-professional-scheduler.sql` và `database/activate-video-scheduler.sql` trong database `do_an_4_new` (cần `event_scheduler=ON`).
 
 **Giọng đọc dự phòng.** Website ưu tiên giọng đọc tiếng Việt có sẵn của trình duyệt. Bộ chạy dự phòng Piper (Python nhúng, thư viện và mô hình giọng nói, khoảng 250 MB) **không đưa lên GitHub** vì dung lượng lớn; thiếu bộ này website vẫn hoạt động bình thường. Để bật, chép thư mục `tools/speech-engine/python`, `tools/speech-engine/packages` và file `vi_VN-vais1000-medium.onnx` từ gói bàn giao của nhóm vào `tools/speech-engine/` (nguồn gốc và giấy phép: xem `tools/speech-engine/README.md`). Cần Windows 64-bit và PHP cho phép `proc_open`.
+
+**Đường dẫn rút gọn (khi triển khai lên máy chủ).** Mặc định website dùng dạng `index.php?page=...` nên chạy ngay trên WAMP. Khi đặt website ở gốc tên miền, thêm `'pretty_urls' => true, 'cookie_path' => '/'` vào `config.local.php` và dùng luật rewrite mẫu trong `docs/deploy/apache-machtin.conf` (`/id-N`, `/chuyen-muc/id-N`, `/video/id-N`, `/video`, `/tim-kiem`, `/dang-nhap`, `/dang-ky`, `/admin`; link cũ chuyển hướng 301).
 
 ## Khắc phục sự cố
 

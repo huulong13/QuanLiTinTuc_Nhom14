@@ -42,7 +42,21 @@ function input(array $source,string $key): string {
 function post(string $key): string { return input($_POST,$key); }
 function get(string $key): string { return input($_GET,$key); }
 function url(string $page='home',array $args=[]): string {
-    return 'index.php'.($page==='home' && !$args ? '' : '?'.http_build_query(['page'=>$page]+$args));
+    global $config;
+    if (empty($config['pretty_urls'])) return 'index.php'.($page==='home' && !$args ? '' : '?'.http_build_query(['page'=>$page]+$args));
+    $id=static fn(string $key)=>isset($args[$key]) && ctype_digit((string)$args[$key]) ? (int)$args[$key] : null;
+    $path=null;
+    if ($page==='home') $path='/';
+    elseif ($page==='article' && ($n=$id('id'))!==null) { $path='/id-'.$n; unset($args['id']); }
+    elseif ($page==='watch' && ($n=$id('id'))!==null) { $path='/video/id-'.$n; unset($args['id']); }
+    elseif ($page==='video') $path='/video';
+    elseif ($page==='browse' && ($n=$id('category'))!==null) { $path='/chuyen-muc/id-'.$n; unset($args['category']); }
+    elseif ($page==='browse') $path='/tim-kiem';
+    elseif ($page==='admin') $path='/admin';
+    elseif ($page==='login') $path='/dang-nhap';
+    elseif ($page==='register') $path='/dang-ky';
+    if ($path===null) return '/?'.http_build_query(['page'=>$page]+$args);
+    return $path.($args ? '?'.http_build_query($args) : '');
 }
 function redirect(string $page='home',array $args=[],string $fragment=''): never {
     header('Location: '.url($page,$args).($fragment!==''?'#'.rawurlencode($fragment):''),true,303); exit;

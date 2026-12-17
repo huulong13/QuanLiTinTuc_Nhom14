@@ -215,3 +215,8 @@
   @keyframes newsroom-menu { from { opacity: 0; transform: translateY(-.25rem); } to { opacity: 1; transform: translateY(0); } }
 }
 
+
+/* Sửa lỗi menu: vùng đệm trong suốt phủ khe giữa thanh điều hướng và menu con */
+@media (min-width:621px) {
+  .newsroom details[open] > .mega-panel::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:1.1rem; background:transparent; }
+}
